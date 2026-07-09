@@ -1,0 +1,355 @@
+/* =========================================================
+   TIỆM GẤU BÔNG — style.css
+   Xây trên nền Bootstrap 5 (bootstrap.min.css nạp TRƯỚC file này).
+   File này override màu sắc/bo góc/khoảng cách của Bootstrap để
+   giữ đúng phong cách "tiệm gấu bông ấm áp": nâu cacao, kem vải nỉ,
+   hồng ruy băng, vàng mật ong, xanh rêu — cùng mô-típ đường chỉ khâu.
+   ========================================================= */
+
+:root {
+  --brown-950: #2E2118;
+  --brown-800: #4A3626;
+  --cream-100: #F3E7D3;
+  --cream-50:  #FBF5EA;
+  --rose-400:  #D98B96;
+  --rose-600:  #C06A78;
+  --honey-400: #D9A441;
+  --sage-500:  #7C9473;
+
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --shadow-soft: 0 18px 40px rgba(46, 33, 24, 0.18);
+
+  /* Cho phép các component Bootstrap (5.3+) dùng luôn màu của tiệm */
+  --bs-primary: var(--rose-600);
+  --bs-primary-rgb: 192, 106, 120;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--brown-950);
+  --bs-link-color: var(--rose-600);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--brown-950);
+  color: var(--cream-100);
+}
+
+h1, h2, h3, h4, .brand-name, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--honey-400);
+}
+
+.stitch-divider {
+  border: none;
+  height: 0;
+  border-top: 2px dashed rgba(243, 231, 211, 0.35);
+}
+.stitch-divider.on-cream { border-top-color: rgba(46, 33, 24, 0.25); }
+
+.bg-brown-950 { background: var(--brown-950) !important; }
+.bg-brown-800 { background: var(--brown-800) !important; }
+.bg-cream { background: var(--cream-50) !important; color: var(--brown-950) !important; }
+.text-cream { color: var(--cream-100) !important; }
+.text-honey { color: var(--honey-400) !important; }
+.text-rose  { color: var(--rose-600) !important; }
+.text-dark-brown { color: var(--brown-950) !important; }
+
+/* ============ NAVBAR ============ */
+.navbar-bear {
+  background: var(--cream-50);
+  border-bottom: 2px dashed rgba(46,33,24,0.2);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.navbar-bear .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brown-950);
+}
+.navbar-bear .brand-logo { width: 42px; height: 42px; flex-shrink: 0; }
+.navbar-bear .brand-name { font-size: 19px; line-height: 1.1; }
+.navbar-bear .brand-tagline { font-size: 11.5px; color: var(--brown-800); opacity: 0.75; display:block; font-family: var(--font-body); font-weight: 500; }
+
+.navbar-bear .nav-link {
+  color: var(--brown-950) !important;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 6px;
+  border-bottom: 2px solid transparent;
+}
+.navbar-bear .nav-link:hover,
+.navbar-bear .nav-link.active { border-color: var(--rose-600); color: var(--rose-600) !important; }
+
+.icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px dashed rgba(46,33,24,0.3);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brown-950);
+}
+.icon-btn:hover { background: rgba(217,164,65,0.18); }
+.cart-count {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: var(--rose-600);
+  color: var(--cream-50);
+  font-size: 11px;
+  font-weight: 700;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ============ BUTTONS (đè lên .btn của Bootstrap) ============ */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 11px 24px;
+}
+.btn-primary {
+  background: var(--rose-600);
+  border-color: var(--rose-600);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--rose-400);
+  border-color: var(--rose-400);
+}
+.btn-outline-light { border-width: 2px; }
+.btn-outline-dark { border-width: 2px; border-color: var(--brown-950); color: var(--brown-950); }
+.btn-outline-dark:hover { background: var(--brown-950); }
+.btn-honey { background: var(--honey-400); border-color: var(--honey-400); color: var(--brown-950); font-weight: 700; }
+.btn-honey:hover { background: #c9922f; border-color: #c9922f; color: var(--brown-950); }
+
+/* ============ HERO CAROUSEL (banner) ============ */
+.hero-carousel { border-bottom: 2px dashed rgba(243,231,211,0.15); }
+.hero-carousel .carousel-item img { width: 100%; height: 480px; object-fit: cover; }
+.hero-carousel .carousel-caption {
+  text-align: left;
+  left: 8%;
+  right: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 560px;
+}
+.hero-carousel .carousel-caption .eyebrow { color: var(--honey-400); }
+.hero-carousel .carousel-caption h1,
+.hero-carousel .carousel-caption h2 { color: var(--cream-50); font-size: clamp(28px, 4vw, 46px); margin-top: 10px; }
+.hero-carousel .carousel-caption p { color: rgba(243,231,211,0.85); margin-top: 12px; font-size: 16px; }
+.hero-carousel .carousel-indicators [data-bs-target] { background-color: var(--honey-400); }
+
+/* ============ TRUST STRIP ============ */
+.trust-strip { background: var(--cream-50); color: var(--brown-950); }
+.trust-item { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+.trust-item svg { flex-shrink: 0; color: var(--rose-600); }
+
+/* ============ SECTION SHELL ============ */
+.section { padding: 80px 0; }
+.section.on-cream { background: var(--cream-50); color: var(--brown-950); }
+.section-head { max-width: 640px; margin: 0 auto 46px; text-align: center; }
+.section-head h2 { font-size: clamp(26px, 3.4vw, 38px); margin-top: 10px; }
+.section-head p { margin-top: 12px; font-size: 16px; opacity: 0.85; }
+.on-cream .section-head p { color: var(--brown-800); }
+
+/* ============ FILTER CHIPS ============ */
+.filter-chip {
+  border: 2px solid rgba(46,33,24,0.25);
+  background: transparent;
+  color: var(--brown-950);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.filter-chip.active, .filter-chip:hover {
+  background: var(--brown-950); color: var(--cream-50); border-color: var(--brown-950);
+}
+
+/* ============ PRODUCT CARD (dùng chung với .card của Bootstrap) ============ */
+.product-card {
+  background: var(--cream-100);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px dashed rgba(46,33,24,0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+.product-photo-wrap { position: relative; aspect-ratio: 1/1; background: var(--cream-100); border-bottom: 2px dashed rgba(46,33,24,0.22); }
+.product-photo-wrap::after {
+  content: ''; position: absolute; top: 12px; left: 12px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--honey-400); box-shadow: 0 0 0 3px var(--cream-50), inset -2px -2px 0 rgba(0,0,0,0.15);
+}
+.badge-new {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--sage-500); color: var(--cream-50);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  padding: 5px 11px; border-radius: 999px; text-transform: uppercase;
+}
+.product-info { padding: 16px 18px 18px; color: var(--brown-950); }
+.product-info h3 { font-size: 16.5px; font-weight: 700; font-family: var(--font-display); }
+.product-meta { font-size: 13px; color: var(--brown-800); opacity: 0.75; margin-top: 4px; }
+.product-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.product-price { font-family: var(--font-display); font-size: 18px; color: var(--rose-600); }
+.product-price .old { font-family: var(--font-body); font-size: 12.5px; color: var(--brown-800); opacity: 0.55; text-decoration: line-through; margin-right: 6px; }
+.add-to-cart {
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  background: var(--brown-950); color: var(--cream-50); flex-shrink: 0;
+}
+.add-to-cart:hover { background: var(--rose-600); }
+
+/* ============ STEPS ============ */
+.step-num {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--brown-950); color: var(--honey-400);
+  font-family: var(--font-display); font-size: 18px;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonial-card {
+  background: var(--brown-800); border-radius: var(--radius-md);
+  padding: 26px; border: 2px dashed rgba(243,231,211,0.25); height: 100%;
+}
+.testimonial-stars { color: var(--honey-400); font-size: 15px; letter-spacing: 2px; }
+.testimonial-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--honey-400); color: var(--brown-950);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 14px;
+}
+
+/* ============ FORMS (đè lên .form-control Bootstrap) ============ */
+.form-control, .form-select {
+  border: 2px solid rgba(46,33,24,0.2);
+  border-radius: 12px;
+  padding: 11px 14px;
+  background: var(--cream-100);
+  color: var(--brown-950);
+  font-family: var(--font-body);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--rose-600);
+  box-shadow: 0 0 0 3px rgba(192,106,120,0.18);
+  background: var(--cream-100);
+  color: var(--brown-950);
+}
+.form-label { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+.form-check-input:checked { background-color: var(--rose-600); border-color: var(--rose-600); }
+.invalid-feedback { font-weight: 600; }
+
+.auth-card {
+  background: var(--cream-50); color: var(--brown-950);
+  border-radius: var(--radius-lg); padding: 40px; border: 2px dashed rgba(46,33,24,0.15);
+}
+.nav-tabs.auth-tabs { border: none; gap: 10px; margin-bottom: 28px; }
+.nav-tabs.auth-tabs .nav-link {
+  border: 2px solid rgba(46,33,24,0.15); border-radius: 999px;
+  color: var(--brown-950); font-weight: 700; padding: 10px 22px;
+}
+.nav-tabs.auth-tabs .nav-link.active {
+  background: var(--brown-950); color: var(--cream-50); border-color: var(--brown-950);
+}
+
+/* ============ CART TABLE (trang giỏ hàng) ============ */
+.cart-table th { font-family: var(--font-display); font-weight: 700; border-bottom: 2px dashed rgba(46,33,24,0.2) !important; }
+.cart-table td { vertical-align: middle; border-bottom: 2px dashed rgba(46,33,24,0.12) !important; }
+.cart-table img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.qty-control { display: inline-flex; align-items: center; gap: 8px; }
+.qty-control button {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(46,33,24,0.3); background: none; cursor: pointer; line-height: 1;
+}
+.cart-summary-card {
+  background: var(--cream-100); border-radius: var(--radius-md);
+  padding: 24px; border: 2px dashed rgba(46,33,24,0.2);
+}
+
+/* ============ PRODUCT DETAIL ============ */
+.product-gallery-main { border-radius: var(--radius-md); overflow: hidden; border: 2px dashed rgba(46,33,24,0.2); aspect-ratio: 1/1; background: var(--cream-100); }
+.product-gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.product-gallery-thumbs img {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px;
+  border: 2px solid transparent; cursor: pointer; opacity: 0.7;
+}
+.product-gallery-thumbs img.active { border-color: var(--rose-600); opacity: 1; }
+.stars-row { color: var(--honey-400); letter-spacing: 2px; }
+
+/* ============ VIDEO ============ */
+.video-frame {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  border: 2px dashed rgba(243,231,211,0.3); aspect-ratio: 16/9;
+}
+.video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; }
+
+/* ============ FOOTER ============ */
+.site-footer { background: #221811; padding: 56px 0 24px; }
+.site-footer h4 { font-family: var(--font-display); font-size: 15px; color: var(--honey-400); margin-bottom: 14px; }
+.site-footer a { color: rgba(243,231,211,0.75); text-decoration: none; font-size: 14px; }
+.site-footer a:hover { color: var(--cream-50); }
+.site-footer .social-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px dashed rgba(243,231,211,0.3);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--cream-100);
+}
+.footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 2px dashed rgba(243,231,211,0.15); text-align: center; font-size: 12.5px; color: rgba(243,231,211,0.5); }
+
+/* ============ BREADCRUMB ============ */
+.breadcrumb-bar { background: var(--cream-50); border-bottom: 2px dashed rgba(46,33,24,0.15); padding: 16px 0; }
+.breadcrumb-bar .breadcrumb { margin: 0; font-size: 13.5px; }
+.breadcrumb-bar a { color: var(--brown-800); }
+.breadcrumb-bar .active { color: var(--rose-600); font-weight: 700; }
+
+/* ============ TOAST ============ */
+.bear-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+  background: var(--brown-950); color: var(--cream-50);
+  padding: 13px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 1080;
+  box-shadow: var(--shadow-soft);
+}
+.bear-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ BACK TO TOP (jQuery) ============ */
+#backToTop {
+  position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px;
+  border-radius: 50%; background: var(--rose-600); color: var(--cream-50);
+  border: none; display: none; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-soft); z-index: 1050;
+}
+
+@media (max-width: 991px) {
+  .hero-carousel .carousel-item img { height: 380px; }
+  .hero-carousel .carousel-caption { max-width: 90%; }
+}
+@media (max-width: 576px) {
+  .hero-carousel .carousel-item img { height: 320px; }
+  .section { padding: 56px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

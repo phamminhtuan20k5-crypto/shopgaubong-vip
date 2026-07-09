@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập / Đăng ký — Tiệm Gấu Bông</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-bear sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo-placeholder.svg" class="brand-logo" alt="Logo Tiệm Gấu Bông">
+        <span>
+          <span class="brand-name d-block">Tiệm Gấu Bông</span>
+          <span class="brand-tagline">Ấm áp mỗi ngày</span>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Mở menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="gioi-thieu.html">Giới thiệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="danh-muc.html">Danh mục sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="lien-he.html">Liên hệ</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="dang-ky.html" class="btn btn-outline-dark btn-sm">Đăng nhập / Đăng ký</a>
+          <a href="gio-hang.html" class="icon-btn" aria-label="Giỏ hàng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Đăng nhập / Đăng ký</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="auth-card">
+
+          <ul class="nav nav-tabs auth-tabs" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-login" type="button" role="tab">Đăng nhập</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-register-btn" data-bs-toggle="tab" data-bs-target="#tab-register" type="button" role="tab">Đăng ký</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+
+            <!-- ĐĂNG NHẬP -->
+            <div class="tab-pane fade show active" id="tab-login" role="tabpanel">
+              <form id="loginForm" novalidate>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="loginEmail">Email</label>
+                  <input type="email" class="form-control" id="loginEmail" required>
+                  <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+                </div>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="loginPassword">Mật khẩu</label>
+                  <input type="password" class="form-control" id="loginPassword" minlength="6" required>
+                  <div class="invalid-feedback">Mật khẩu cần tối thiểu 6 ký tự.</div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe" style="font-size:13.5px;">Ghi nhớ đăng nhập</label>
+                  </div>
+                  <a href="#" style="font-size:13.5px; color:var(--rose-600);">Quên mật khẩu?</a>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+                <p id="loginMsg" class="text-center mt-3 mb-0" style="font-size:14px; display:none;"></p>
+              </form>
+            </div>
+
+            <!-- ĐĂNG KÝ -->
+            <div class="tab-pane fade" id="tab-register" role="tabpanel">
+              <form id="registerForm" novalidate>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="regName">Họ tên</label>
+                  <input type="text" class="form-control" id="regName" required>
+                  <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
+                </div>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="regEmail">Email</label>
+                  <input type="email" class="form-control" id="regEmail" required>
+                  <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+                </div>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="regPhone">Số điện thoại</label>
+                  <input type="tel" class="form-control" id="regPhone" pattern="^0[0-9]{9}$" required>
+                  <div class="invalid-feedback">Số điện thoại cần đủ 10 số, bắt đầu bằng 0.</div>
+                </div>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="regPassword">Mật khẩu</label>
+                  <input type="password" class="form-control" id="regPassword" minlength="6" required>
+                  <div class="invalid-feedback">Mật khẩu cần tối thiểu 6 ký tự.</div>
+                </div>
+                <div class="form-field mb-3">
+                  <label class="form-label" for="regPassword2">Nhập lại mật khẩu</label>
+                  <input type="password" class="form-control" id="regPassword2" required>
+                  <div class="invalid-feedback" id="regPassword2Feedback">Mật khẩu nhập lại chưa khớp.</div>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                  <label class="form-check-label" for="agreeTerms" style="font-size:13.5px;">Tôi đồng ý với điều khoản sử dụng</label>
+                  <div class="invalid-feedback">Bạn cần đồng ý điều khoản để tiếp tục.</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Tạo tài khoản</button>
+                <p id="registerMsg" class="text-center mt-3 mb-0" style="font-size:14px; display:none;"></p>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© 2026 Tiệm Gấu Bông. Thiết kế với thật nhiều bông và một chút chỉ khâu.</div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Lên đầu trang">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+<div class="bear-toast" id="bearToast"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/script.js"></script>
+<script>
+/* Kiểm tra dữ liệu form bằng jQuery (demo phía trình duyệt — CHƯA có máy chủ
+   xử lý thật, chỉ minh họa luồng đăng nhập/đăng ký & tương tác JS). */
+$(function () {
+
+  // ----- ĐĂNG NHẬP -----
+  $('#loginForm').on('submit', function (e) {
+    e.preventDefault();
+    var $form = $(this);
+    var valid = this.checkValidity();
+    $form.addClass('was-validated');
+    if (!valid) return;
+
+    $('#loginMsg')
+      .text('Đăng nhập thành công! Chào mừng bạn quay lại 🧸')
+      .css('color', 'var(--sage-500)')
+      .show();
+    showToast('Đăng nhập thành công!');
+  });
+
+  // ----- ĐĂNG KÝ -----
+  $('#registerForm').on('submit', function (e) {
+    e.preventDefault();
+    var $form = $(this);
+
+    var pass1 = $('#regPassword').val();
+    var pass2 = $('#regPassword2').val();
+    var pass2Field = document.getElementById('regPassword2');
+
+    // Kiểm tra khớp mật khẩu bằng JS trước khi kiểm tra HTML5 validity
+    if (pass1 !== pass2) {
+      pass2Field.setCustomValidity('Mật khẩu không khớp');
+    } else {
+      pass2Field.setCustomValidity('');
+    }
+
+    var valid = this.checkValidity();
+    $form.addClass('was-validated');
+    if (!valid) return;
+
+    $('#registerMsg')
+      .text('Tạo tài khoản thành công! Bạn có thể đăng nhập ngay bây giờ.')
+      .css('color', 'var(--sage-500)')
+      .show();
+    showToast('Đăng ký thành công 🎉');
+
+    setTimeout(function () {
+      $('#tab-login-btn').tab('show');
+    }, 900);
+  });
+
+  // Xoá cảnh báo "mật khẩu không khớp" ngay khi người dùng gõ lại
+  $('#regPassword, #regPassword2').on('input', function () {
+    document.getElementById('regPassword2').setCustomValidity('');
+  });
+});
+</script>
+</body>
+</html>
